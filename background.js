@@ -56,15 +56,26 @@ chrome.runtime.onInstalled.addListener((details) => {
   }
 });
 
-// Crear alarma que se ejecute cada 5 minutos
+// 🎲 Obtener período aleatorio para evitar detección
+function getRandomAlarmInterval() {
+  // Variar entre 3-8 minutos (evita patrón fijo de 5 minutos)
+  const minMinutes = 3;
+  const maxMinutes = 8;
+  const randomInterval = Math.floor(Math.random() * (maxMinutes - minMinutes + 1)) + minMinutes;
+  console.log(`🎲 Intervalo aleatorio calculado: ${randomInterval} minutos`);
+  return randomInterval;
+}
+
+// Crear alarma con período VARIABLE para evitar detección
 function setupCheckInterval() {
-  console.log('⏰ Configurando alarma de verificación cada 5 minutos');
+  const interval = getRandomAlarmInterval();
+  console.log(`⏰ Configurando alarma de verificación cada ${interval} minutos (variable)`);
   
   // Limpiar alarmas previas
   chrome.alarms.clear('whatsappCheckInterval', () => {
-    // Crear nueva alarma: cada 5 minutos (300 segundos)
-    chrome.alarms.create('whatsappCheckInterval', { periodInMinutes: 5 });
-    console.log('✅ Alarma configurada correctamente');
+    // Crear nueva alarma con período variable
+    chrome.alarms.create('whatsappCheckInterval', { periodInMinutes: interval });
+    console.log(`✅ Alarma configurada: ${interval} minutos`);
   });
 }
 
@@ -101,6 +112,10 @@ chrome.alarms.onAlarm.addListener((alarm) => {
             }).catch((error) => {
               console.error('⚠️ Error enviando mensaje:', error);
             });
+            
+            // 🎲 DESPUÉS de ejecutar: Reconfigura la alarma con un nuevo intervalo ALEATORIO
+            console.log('🔄 Reconfigurando alarma con nuevo intervalo aleatorio...');
+            setupCheckInterval();
           } else {
             console.log('⚠️ WhatsApp Web no está abierto');
           }

@@ -7,9 +7,9 @@ console.log('🚀 WhatsApp Auto Checker cargado - Content Script');
 window.__whatsappCheckerLoaded = true;
 console.log('✅ Script cargado correctamente');
 
-// Mensajes aleatorios para evitar spam
+// 🎲 Mensajes aleatorios EXPANDIDOS para evitar detección de patrones
 const randomMessages = [
-  // Mensajes cortos (simular respuesta rápida)
+  // GRUPO 1: Muy cortos (1-2 palabras - respuesta instantánea)
   'Prueba',
   'ok',
   'hola',
@@ -25,8 +25,18 @@ const randomMessages = [
   'Ok ok',
   'Dale',
   'Perfecto',
+  'Yep',
+  'Oka',
+  'Opa',
+  'Vaya',
+  'Si si',
+  'Ok',
+  'Bien',
+  'Claro',
+  'Sure',
+  '✅',
   
-  // Mensajes con emojis (más naturales)
+  // GRUPO 2: Con emojis variados (más naturales, menos robóticos)
   'Hola 👋',
   'Ok 👍',
   'Vale ✓',
@@ -37,33 +47,203 @@ const randomMessages = [
   'Claro 👀',
   'Tranqui 😎',
   'Seguro 🔥',
+  'Bueno 👏',
+  'Dale 🤝',
+  'Presente 💯',
+  'Activo ⚡',
+  'Aqui 🔔',
+  'Oka 😄',
+  'Listo 🎉',
+  'Va bien 😉',
+  'Sip 🙌',
+  'Seguro ✌️',
+  'Entendido 👨‍💻',
+  'Copia 📝',
+  'Ready 🚀',
+  'Aqui estoy 🙋',
+  'Recibido 📥',
   
-  // Mensajes algo más largos
+  // GRUPO 3: Algo más largos (2-3 palabras)
   'Qué onda?',
   'Como te va?',
   'Todo bien?',
   'Ahi andamos',
-  'Conectado',
+  'Conectado acá',
   'Listo acá',
-  'Presente',
-  'Activo',
-  'En línea',
+  'Presente jefe',
+  'Activo total',
+  'En línea hermano',
   'Por acá',
+  'Aqui toy',
+  'Ahi va',
+  'Bien bien',
+  'Todo ok',
+  'Aca ando',
+  'Voy bien',
+  'Ahi ando yo',
+  'Presente señor',
+  'A la orden',
+  'Va todo ok',
   
-  // Mensajes tipo pregunta
+  // GRUPO 4: Preguntas variadas
   '¿Qué tal?',
   '¿Cómo estás?',
   '¿Vos?',
   '¿Y vos?',
+  '¿Qué necesitás?',
+  '¿Algo nuevo?',
+  '¿En qué ando?',
+  '¿Allá qué?',
+  '¿Y que hay?',
+  '¿Decime?',
   
-  // Variaciones
+  // GRUPO 5: Frases más naturales (simulan conversación real)
   'Entendido',
   'Recibido',
   'Copiar',
   'A la orden',
   'Presente señor',
   'Listo jefe',
+  'Copiado',
+  'Mensaje recibido',
+  'Anotado',
+  'Dale va',
+  'Eso es',
+  'Perfecto che',
+  'Vos decí',
+  'Lindo che',
+  'Claro que sí',
+  'Por supuesto',
+  'Sin duda',
+  'Obvio',
+  'Claro che',
+  'Seguro che',
+  
+  // GRUPO 6: Variaciones informales adicionales
+  'Jajaja',
+  'Jeje',
+  'Jajajaja',
+  'Lol',
+  'Rolf',
+  'Haha',
+  'Ehe',
+  'Che boludo',
+  'Boludo',
+  'Pelotudo',
+  'Boludo vos',
+  'Che',
+  'Hermano',
+  'Viejo',
+  'Vieja',
+  'Boludo boludo',
+  
+  // GRUPO 7: Con pausas simuladas (puntos suspensivos - parece que piensa)
+  'Mmm...',
+  'Ehh...',
+  'Bueno...',
+  'Dale...',
+  'Mira...',
+  'Ves...',
+  'Che...',
+  'Bueeeno...',
+  'Dale dale...',
+  'Si si...',
+  
+  // GRUPO 8: Respuestas tipo confirmación
+  'Confirmo',
+  'Confirmado',
+  'Va de una',
+  'Va rapido',
+  'Enseguida',
+  'Al toque',
+  'Sin drama',
+  'Sin problema',
+  'Ningún drama',
+  'Tranquilo',
+  'Tranqui',
+  
+  // GRUPO 9: Emojis simples
+  '👍',
+  '😊',
+  '✌️',
+  '🔥',
+  '⚡',
+  '💯',
+  '🤙',
+  '👌',
+  '💪',
+  '🎯',
+  '👀',
+  '😎',
+  '🙌',
+  '✅',
+  '⭐',
+  '🌟',
+  '💥',
+  '🚀',
+  '📝',
+  '✍️',
+  
+  // GRUPO 10: Mezclas variadas (parecen más humanas)
+  'Ok che',
+  'Vale boludo',
+  'Dale che',
+  'Listo boludo',
+  'Bien boludo',
+  'Ok ok ok',
+  'Si si si',
+  'Dale dale',
+  'Che che',
+  'Vamo vamo',
+  'Anda anda',
+  'Andale andale',
+  'Fuerte fuerte',
+  'Sip sip',
+  'Oka oka',
+  
+  // GRUPO 11: Respuestas contextuales genéricas
+  'Listo para laburo',
+  'En el laburo',
+  'Laburo laburo',
+  'Sin problema che',
+  'Dale que sí',
+  'Vamo a ver',
+  'Anda por allá',
+  'De una viejo',
+  'Ok viejo',
+  'Toa tuya',
+  'Tá bien',
+  'Eso es boludo',
+  'Eso mismo',
+  'Exacto',
+  'Totalmente',
 ];
+
+// 📊 Función para obtener VARIACIÓN en delays aleatorios
+function getRandomDelay(min, max) {
+  // Fluctuación Normal (Bell Curve) para ser más humano
+  const u1 = Math.random();
+  const u2 = Math.random();
+  const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2); // Box-Muller
+  const normalized = (z + 3) / 6; // Escalar a 0-1
+  const clipped = Math.max(0, Math.min(1, normalized)); // Limitar 0-1
+  return Math.floor(min + (max - min) * clipped);
+}
+
+// ⏱️ Función para obtener delays MÁS VARIADOS entre ciclos (evita patrones)
+function getRandomCycleInterval() {
+  const baseInterval = 5 * 60 * 1000; // 5 minutos base
+  // Variar entre 3-8 minutos con más aleatoriedad
+  const variation = Math.random() * (8 - 3) * 60 * 1000;
+  const jitter = (Math.random() - 0.5) * 2 * 60 * 1000; // ±1 min de jitter
+  return baseInterval + variation + jitter;
+}
+
+// ⏱️ Función para obtener delays variados entre chats (no es el mismo siempre)
+function getRandomChatDelay() {
+  // Entre 8-20 segundos en lugar de 10-15
+  return getRandomDelay(8000, 20000);
+}
 
 // Delays aleatorios para simular comportamiento humano
 function getRandomDelay(min, max) {
@@ -1490,8 +1670,8 @@ const whatsappChecker = {
           await this.simulateRandomScroll();
         }
         
-        // Esperar variable entre chats (10s a 15s aleatorios)
-        const waitTime = getRandomDelay(10000, 15000);
+        // 🎲 Delay VARIABLE entre chats (8s a 20s - menos predecible)
+        const waitTime = getRandomChatDelay();
         console.log(`⏳ Esperando ${waitTime}ms antes del siguiente chat...`);
         await this.sleep(waitTime);
       }
